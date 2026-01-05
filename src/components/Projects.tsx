@@ -48,17 +48,22 @@ const Projects = () => {
 
   const fetchProjects = async () => {
     try {
+      console.log('Fetching projects from backend...');
       const response = await fetch('http://localhost:5000/v1/ankitverma969/projects');
+      console.log('Response status:', response.status);
       const data = await response.json();
+      console.log('Response data:', data);
 
       if (response.ok) {
-        setProjects(data.projects);
+        setProjects(data.projects || []);
+        console.log('Projects loaded:', data.projects?.length || 0);
       } else {
-        setError('Failed to load projects');
+        console.error('Failed to load projects:', data);
+        setError(`Failed to load projects: ${data.error || 'Unknown error'}`);
       }
     } catch (err) {
       console.error('Error fetching projects:', err);
-      setError('Failed to load projects');
+      setError(`Connection error: ${err instanceof Error ? err.message : 'Cannot connect to backend server. Make sure it is running on port 5000.'}`);
     } finally {
       setLoading(false);
     }
