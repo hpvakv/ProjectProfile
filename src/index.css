@@ -241,12 +241,13 @@
     inset: 0;
     background-color: white;
     z-index: 0;
+    transform: translateY(100%);
     transition: transform 1s ease;
   }
 
   .blog-card:hover::after,
   .blog-card:focus-within::after {
-    transform: translateY(100%);
+    transform: translateY(0);
   }
 
   .blog-card > * {
@@ -254,9 +255,13 @@
     z-index: 1;
   }
 
+  .blog-card .blog-card-text {
+    color: white;
+  }
+
   .blog-card:hover .blog-card-text,
   .blog-card:focus-within .blog-card-text {
-    color: white !important;
+    color: hsl(var(--midnight-green)) !important;
   }
 
   /* Footer - Exact from Med3 */
